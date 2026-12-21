@@ -1,4 +1,5 @@
 ---
+name: preflight
 description: Run the deterministic six-gate preflight on the intent you are about to hand to an agent. Always ends in a verdict.
 argument-hint: [path to an intent.md, or leave empty]
 ---

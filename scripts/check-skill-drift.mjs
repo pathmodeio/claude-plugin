@@ -9,7 +9,10 @@
  *
  * This check has no access to the monorepo and needs none. The server package ships its own skills
  * (it installs them via `install-skills`), so the published tarball for the exact version pinned in
- * .mcp.json is a faithful stand-in for the canonical source. We download that tarball and compare.
+ * each MCP config is a faithful stand-in for the canonical source. We download that tarball and compare.
+ *
+ * Two configs pin a server: .mcp.json for Claude Code and mcp.json for Cursor. Both plugins load the
+ * same skills/, so the skills have to match both pins, which may name different versions.
  *
  * We compare against the PINNED version, never against `latest`. The pin is what a user's plugin
  * actually launches, so matching the pin is the property that matters; a deliberately older pin is a
@@ -35,24 +38,26 @@ function bail(message) {
     process.exit(2);
 }
 
+const CONFIGS = ['.mcp.json', 'mcp.json'];
+
 /** The pinned version is the single source of truth for what to compare against. */
-function readPinnedVersion() {
-    const mcpPath = path.join(repoRoot, '.mcp.json');
-    if (!existsSync(mcpPath)) bail(`.mcp.json not found at ${mcpPath}`);
+function readPinnedVersion(configName) {
+    const mcpPath = path.join(repoRoot, configName);
+    if (!existsSync(mcpPath)) bail(`${configName} not found at ${mcpPath}`);
 
     let config;
     try {
         config = JSON.parse(readFileSync(mcpPath, 'utf8'));
     } catch (error) {
-        bail(`.mcp.json is not valid JSON: ${error.message}`);
+        bail(`${configName} is not valid JSON: ${error.message}`);
     }
 
     const args = config?.mcpServers?.pathmode?.args;
-    if (!Array.isArray(args)) bail('.mcp.json has no mcpServers.pathmode.args array');
+    if (!Array.isArray(args)) bail(`${configName} has no mcpServers.pathmode.args array`);
 
     // The launcher is `npx -y @pathmode/mcp-server@<version>`; find that argument, not any other.
     const spec = args.find((arg) => typeof arg === 'string' && arg.startsWith(`${PACKAGE}@`));
-    if (!spec) bail(`.mcp.json does not pin ${PACKAGE} to a version (found args: ${args.join(' ')})`);
+    if (!spec) bail(`${configName} does not pin ${PACKAGE} to a version (found args: ${args.join(' ')})`);
 
     const version = spec.slice(PACKAGE.length + 1);
     if (!/^\d+\.\d+\.\d+/.test(version)) {
@@ -100,42 +105,41 @@ function readSkills(dir) {
     return skills;
 }
 
-const version = readPinnedVersion();
+const versions = [...new Set(CONFIGS.map(readPinnedVersion))];
 const localSkillsDir = path.join(repoRoot, 'skills');
 if (!existsSync(localSkillsDir)) bail(`skills/ not found at ${localSkillsDir}`);
+const local = readSkills(localSkillsDir);
+if (local.size === 0) bail('skills/ contains no <name>/SKILL.md directories');
 
-const workDir = mkdtempSync(path.join(tmpdir(), 'pathmode-skill-drift-'));
-let problems = [];
-try {
-    const published = readSkills(fetchPublishedSkills(version, workDir));
-    const local = readSkills(localSkillsDir);
+const problems = [];
+for (const version of versions) {
+    const workDir = mkdtempSync(path.join(tmpdir(), 'pathmode-skill-drift-'));
+    try {
+        const published = readSkills(fetchPublishedSkills(version, workDir));
+        if (published.size === 0) bail(`${PACKAGE}@${version} ships no <name>/SKILL.md directories`);
 
-    if (published.size === 0) bail(`${PACKAGE}@${version} ships no <name>/SKILL.md directories`);
-    if (local.size === 0) bail('skills/ contains no <name>/SKILL.md directories');
-
-    for (const [name, text] of published) {
-        if (!local.has(name)) problems.push(`missing: skills/${name}/SKILL.md is in ${PACKAGE}@${version} but not in this repo`);
-        else if (local.get(name) !== text) problems.push(`changed: skills/${name}/SKILL.md differs from ${PACKAGE}@${version}`);
+        const before = problems.length;
+        for (const [name, text] of published) {
+            if (!local.has(name)) problems.push(`missing: skills/${name}/SKILL.md is in ${PACKAGE}@${version} but not in this repo`);
+            else if (local.get(name) !== text) problems.push(`changed: skills/${name}/SKILL.md differs from ${PACKAGE}@${version}`);
+        }
+        for (const name of local.keys()) {
+            if (!published.has(name)) problems.push(`extra: skills/${name}/SKILL.md is in this repo but not in ${PACKAGE}@${version}`);
+        }
+        if (problems.length === before) console.log(`skill-drift: ${local.size} skills match ${PACKAGE}@${version}.`);
+    } finally {
+        rmSync(workDir, { recursive: true, force: true });
     }
-    for (const name of local.keys()) {
-        if (!published.has(name)) problems.push(`extra: skills/${name}/SKILL.md is in this repo but not in ${PACKAGE}@${version}`);
-    }
-
-    if (problems.length === 0) {
-        console.log(`skill-drift: ${local.size} skills match ${PACKAGE}@${version}.`);
-    }
-} finally {
-    rmSync(workDir, { recursive: true, force: true });
 }
 
 if (problems.length > 0) {
-    console.error(`skill-drift: ${problems.length} skill(s) disagree with ${PACKAGE}@${version}, the version this plugin pins in .mcp.json.\n`);
+    console.error(`skill-drift: ${problems.length} disagreement(s) with the server versions pinned in ${CONFIGS.join(' and ')}.\n`);
     for (const problem of problems) console.error(`  ${problem}`);
     console.error(`
 skills/ in this repository is a mirror and is never edited here. Fix it at the source:
 
   1. Make the change in the Pathmode monorepo at packages/mcp-server/skills/.
-  2. Publish an ${PACKAGE} version carrying it, and pin that version in .mcp.json.
+  2. Publish an ${PACKAGE} version carrying it, and pin that version in ${CONFIGS.join(' and ')}.
   3. Run \`npm run plugin:sync\` in the monorepo to open the sync(skills): pull request.
 
 If a skill file here was hand-edited, revert it and route the change through step 1.`);

@@ -1,0 +1,17 @@
+{
+  "name": "pathmode",
+  "owner": {
+    "name": "Pathmode",
+    "email": "support@pathmode.io"
+  },
+  "metadata": {
+    "description": "Official Pathmode plugin for Cursor."
+  },
+  "plugins": [
+    {
+      "name": "pathmode",
+      "source": "./",
+      "description": "Settle the product questions before Cursor builds: preflight, nine intent skills and the Pathmode MCP server."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Pathmode plugin for Claude Code
+# Pathmode plugin for Claude Code and Cursor
 
 Turn a vague feature idea into a spec your coding agent can build against. One install gives you the [@pathmode/mcp-server](https://www.npmjs.com/package/@pathmode/mcp-server) plus a skill pack for preflighting, compiling, grilling, verifying, and handing off [intent specs](https://intentspec.org/spec).
 
@@ -59,6 +59,28 @@ structure, and whether the outcomes happened is for verification after the build
 ```
 
 No API key needed. Keyless installs run in **local mode**: specs live in [`intent.md`](https://intentspec.org/intent-md) in your project, nothing leaves your machine, and 10 local MCP tools are available (including `check_intent_readiness`, the deterministic preflight, `confirm_intent_dimension` to resolve a gate that read your text but could not confirm it, and `answer_product_choice` to record a person's explicit answer to an open product choice).
+
+### Cursor
+
+Cursor loads the same skills from this repository, with its own manifest. Until the plugin is in the
+Cursor marketplace, there are two ways to install it:
+
+- In Cursor, open **Customize**, choose **From GitHub Repository**, and enter
+  `https://github.com/pathmodeio/claude-plugin`. Then install Pathmode from the list.
+- Or copy it into Cursor's local plugin folder and reload the window. A symlink does not work.
+
+```bash
+git clone https://github.com/pathmodeio/claude-plugin ~/.cursor/plugins/local/pathmode
+```
+
+There is nothing to configure and no key to enter. Type `/preflight` in the chat, or ask for a
+preflight. If you already have a `pathmode` entry in `~/.cursor/mcp.json`, remove it so the server
+does not run twice. In Cursor the session line goes to the main chat only, because Cursor's subagent
+event takes no added context.
+
+The rest of this section describes Claude Code. The `adopt` command is the same in both.
+
+### Connect a workspace
 
 Leave the optional API key empty when the plugin prompts for configuration. When your saved `intent.md` is ready for team review, ask your agent to run this from its repository:
 
