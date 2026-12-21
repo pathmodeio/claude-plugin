@@ -11,7 +11,7 @@
  * (it installs them via `install-skills`), so the published tarball for the exact version pinned in
  * each MCP config is a faithful stand-in for the canonical source. We download that tarball and compare.
  *
- * Two configs pin a server: .mcp.json for Claude Code and mcp.json for Cursor. Both plugins load the
+ * Two configs pin a server: .mcp.json for Claude Code and mcp.json for Grok Build (formerly Cursor). Both plugins load the
  * same skills/, so the skills have to match both pins, which may name different versions.
  *
  * We compare against the PINNED version, never against `latest`. The pin is what a user's plugin

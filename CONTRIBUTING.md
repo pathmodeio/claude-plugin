@@ -6,7 +6,7 @@ Everything runs from this repository. Nothing here needs the Pathmode monorepo, 
 git clone https://github.com/pathmodeio/claude-plugin
 cd claude-plugin
 npm ci
-npm test                # both session hooks and the Cursor package
+npm test                # both session hooks and the Grok Build package
 npm run validate        # claude plugin validate . --strict
 npm run check:skills    # skills/ against both pinned server versions
 ```
@@ -16,7 +16,9 @@ the three commands above on every pull request.
 
 ## Two plugins, one repository
 
-| | Claude Code | Cursor |
+Grok Build was called Cursor until November 2026. It still reads Cursor's file names, so ours keep them.
+
+| | Claude Code | Grok Build |
 |---|---|---|
 | Manifest | `.claude-plugin/plugin.json` | `.cursor-plugin/plugin.json` |
 | Server pin | `.mcp.json` | `mcp.json` |

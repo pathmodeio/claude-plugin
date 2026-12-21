@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Cursor's sessionStart hook. The line it reports, and the rules it follows, are the Claude Code
+ * The sessionStart hook for Grok Build, which was called Cursor until November 2026 and still uses
+ * Cursor's file and variable names. The line it reports, and the rules it follows, are the Claude Code
  * hook's: see session-start.mjs. Only the contract differs.
  *
  *   - Input: Cursor sends `workspace_roots`, not `cwd`, and runs plugin hooks from the plugin's own
