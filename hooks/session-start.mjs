@@ -223,30 +223,31 @@ export function formatSeveralLine(relPaths) {
     return `Pathmode: this repo carries ${relPaths.length} intents in intent/ — ${relPaths.join(', ')}.`;
 }
 
-function main() {
-    const { cwd, event } = readHookInput();
+/** The one line for the repository at `cwd`, or null. Shared with cursor-session-start.mjs. */
+export function buildStateLine(cwd) {
     const found = findIntentFile(cwd);
-    if (!found) return; // Rule 1: silent.
-    if (found.several) {
-        process.stdout.write(JSON.stringify(buildHookOutput(event, formatSeveralLine(found.several))));
-        return;
-    }
+    if (!found) return null; // Rule 1: silent.
+    if (found.several) return formatSeveralLine(found.several);
 
     let content;
     try {
         content = readFileSync(found.abs, 'utf8');
     } catch {
-        return;
+        return null;
     }
-    if (content.length > 512 * 1024) return; // Implausible for an intent; do not spend time on it.
+    if (content.length > 512 * 1024) return null; // Implausible for an intent; do not spend time on it.
 
-    const line = formatStateLine({
+    return formatStateLine({
         relPath: found.rel,
         content,
         staleness: gitStaleness(cwd, found.abs),
     });
-    if (!line) return;
+}
 
+function main() {
+    const { cwd, event } = readHookInput();
+    const line = buildStateLine(cwd);
+    if (!line) return;
     process.stdout.write(JSON.stringify(buildHookOutput(event, line)));
 }
 

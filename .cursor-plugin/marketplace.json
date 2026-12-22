@@ -1,0 +1,17 @@
+{
+  "name": "pathmode",
+  "owner": {
+    "name": "Pathmode",
+    "email": "support@pathmode.io"
+  },
+  "metadata": {
+    "description": "Official Pathmode plugin for Grok Build (formerly Cursor)."
+  },
+  "plugins": [
+    {
+      "name": "pathmode",
+      "source": "./",
+      "description": "Settle the product questions before Grok Build writes code: preflight, nine intent skills and the Pathmode MCP server."
+    }
+  ]
+}

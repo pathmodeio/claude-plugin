@@ -1,0 +1,20 @@
+{
+  "name": "pathmode",
+  "displayName": "Pathmode",
+  "version": "0.1.55",
+  "description": "Settle the product questions before Grok Build (formerly Cursor) writes code. /preflight runs six fixed checks on your intent.md and names what is missing, with no model call and no key. Nine skills draft the intent, stress-test it, and review the code against what you agreed. Works locally for free; connect a Pathmode workspace when a teammate needs to answer or approve.",
+  "author": {
+    "name": "Pathmode",
+    "email": "support@pathmode.io"
+  },
+  "homepage": "https://pathmode.io/cursor",
+  "repository": "https://github.com/pathmodeio/claude-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["grok-build", "cursor", "product", "specs", "intent", "requirements", "planning", "review"],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "commands": [],
+  "hooks": "./hooks/cursor-hooks.json",
+  "mcpServers": "./mcp.json"
+}

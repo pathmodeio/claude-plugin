@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pathmode": {
+      "command": "npx",
+      "args": ["-y", "@pathmode/mcp-server@1.45.0"]
+    }
+  }
+}
