@@ -9,7 +9,7 @@ Walk the user through the workflow questions below. Ask ONE question at a time. 
 
 Questions to cover (in order):
 
-1. **Primary agent**: Which AI coding agent does the user primarily work with? (Claude Code, Cursor, Windsurf, Copilot, mixed)
+1. **Primary agent**: Which AI coding agent does the user primarily work with? (Claude Code, Grok Build (formerly Cursor), Windsurf, Copilot, mixed)
 2. **Issue tracker**: Where do tickets live? (Linear, Jira, GitHub Issues, none yet)
 3. **Test command**: What does the user run to prove code works locally? (e.g., `npm test`, `pytest`, `pnpm vitest`)
 4. **Build/typecheck command**: What does the user run to prove code compiles? (e.g., `npm run build`, `tsc --noEmit`)
