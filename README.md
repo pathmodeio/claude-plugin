@@ -183,6 +183,21 @@ shared code, and Pathmode's tests hold both to the same verdict on the same file
 
 The plugin registers its own `pathmode` MCP server, so remove the older entry from your project `.mcp.json` (or `claude_desktop_config.json`) to avoid a duplicate. Skills previously copied into `.claude/skills/` via `install-skills` can also be deleted — the plugin's copies supersede them.
 
+## Privacy and support
+
+Without a workspace, the server makes no network request and sends no usage data. Your specs stay in
+your repository. The first start downloads the server package from npm.
+
+With a workspace connected, the server reads and writes that workspace through the Pathmode API and
+reports which tools ran and whether they succeeded, never your prompts, files or specs as usage data.
+The server's [privacy section](https://github.com/pathmodeio/mcp-server/blob/main/packages/mcp-server/README.md#privacy-policy)
+lists every signal.
+
+- [Privacy policy](https://pathmode.io/privacy)
+- [Terms of service](https://pathmode.io/terms)
+- Support: [support@pathmode.io](mailto:support@pathmode.io), or
+  [open an issue](https://github.com/pathmodeio/claude-plugin/issues)
+
 ## Contributing
 
 Hooks and commands are developed in this repository; `skills/` and the calibration corpus are
