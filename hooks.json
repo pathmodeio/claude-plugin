@@ -1,0 +1,11 @@
+{
+  "pathmode-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node hooks/antigravity-session-start.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

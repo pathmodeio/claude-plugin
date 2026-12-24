@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pathmode",
+  "displayName": "Pathmode",
+  "version": "0.1.56",
+  "description": "Settle the product questions before Antigravity writes code. The preflight skill runs six fixed checks on your intent.md and names what is missing, with no model call and no key. Nine skills draft the intent, stress-test it, and review the code against what you agreed. Works locally for free; connect a Pathmode workspace when a teammate needs to answer or approve.",
+  "author": {
+    "name": "Pathmode",
+    "email": "support@pathmode.io",
+    "url": "https://pathmode.io"
+  },
+  "homepage": "https://pathmode.io",
+  "repository": "https://github.com/pathmodeio/claude-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["antigravity", "product", "specs", "intent", "requirements", "planning", "review"],
+  "suggestedPrompts": [
+    "Run a preflight on this repository's intent.md",
+    "Draft an intent for the feature I describe next",
+    "Review my changes against the intent"
+  ]
+}

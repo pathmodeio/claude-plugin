@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pathmode": {
+      "command": "npx",
+      "args": ["-y", "@pathmode/mcp-server@1.46.0"],
+      "cwd": "${PLUGIN_DATA}"
+    }
+  }
+}

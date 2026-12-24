@@ -11,8 +11,9 @@
  * (it installs them via `install-skills`), so the published tarball for the exact version pinned in
  * each MCP config is a faithful stand-in for the canonical source. We download that tarball and compare.
  *
- * Two configs pin a server: .mcp.json for Claude Code and mcp.json for Grok Build (formerly Cursor). Both plugins load the
- * same skills/, so the skills have to match both pins, which may name different versions.
+ * Three configs pin a server: .mcp.json for Claude Code, mcp.json for Grok Build (formerly Cursor) and
+ * mcp_config.json for Google Antigravity. All three plugins load the same skills/, so the skills have to
+ * match every pin, and the pins may name different versions.
  *
  * We compare against the PINNED version, never against `latest`. The pin is what a user's plugin
  * actually launches, so matching the pin is the property that matters; a deliberately older pin is a
@@ -38,7 +39,7 @@ function bail(message) {
     process.exit(2);
 }
 
-const CONFIGS = ['.mcp.json', 'mcp.json'];
+const CONFIGS = ['.mcp.json', 'mcp.json', 'mcp_config.json'];
 
 /** The pinned version is the single source of truth for what to compare against. */
 function readPinnedVersion(configName) {
@@ -133,13 +134,13 @@ for (const version of versions) {
 }
 
 if (problems.length > 0) {
-    console.error(`skill-drift: ${problems.length} disagreement(s) with the server versions pinned in ${CONFIGS.join(' and ')}.\n`);
+    console.error(`skill-drift: ${problems.length} disagreement(s) with the server versions pinned in ${CONFIGS.join(', ')}.\n`);
     for (const problem of problems) console.error(`  ${problem}`);
     console.error(`
 skills/ in this repository is a mirror and is never edited here. Fix it at the source:
 
   1. Make the change in the Pathmode monorepo at packages/mcp-server/skills/.
-  2. Publish an ${PACKAGE} version carrying it, and pin that version in ${CONFIGS.join(' and ')}.
+  2. Publish an ${PACKAGE} version carrying it, and pin that version in ${CONFIGS.join(', ')}.
   3. Run \`npm run plugin:sync\` in the monorepo to open the sync(skills): pull request.
 
 If a skill file here was hand-edited, revert it and route the change through step 1.`);

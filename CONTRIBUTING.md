@@ -6,29 +6,31 @@ Everything runs from this repository. Nothing here needs the Pathmode monorepo, 
 git clone https://github.com/pathmodeio/claude-plugin
 cd claude-plugin
 npm ci
-npm test                # both session hooks and the Grok Build package
+npm test                # the session hooks, and the Grok Build and Antigravity packages
 npm run validate        # claude plugin validate . --strict
-npm run check:skills    # skills/ against both pinned server versions
+npm run check:skills    # skills/ against every pinned server version
 ```
 
 `hooks/` and `commands/` are authored here. Change them, add a test, open a pull request. CI runs
 the three commands above on every pull request.
 
-## Two plugins, one repository
+## Three plugins, one repository
 
 Grok Build was called Cursor until November 2026. It still reads Cursor's file names, so ours keep them.
 
-| | Claude Code | Grok Build |
-|---|---|---|
-| Manifest | `.claude-plugin/plugin.json` | `.cursor-plugin/plugin.json` |
-| Server pin | `.mcp.json` | `mcp.json` |
-| Session hook | `hooks/hooks.json` | `hooks/cursor-hooks.json` |
-| Command | `commands/preflight.md` | none, the skill is `/preflight` |
-| Skills | `skills/` | `skills/` |
+| | Claude Code | Grok Build | Google Antigravity |
+|---|---|---|---|
+| Manifest | `.claude-plugin/plugin.json` | `.cursor-plugin/plugin.json` | `.antigravity-plugin/plugin.json` |
+| Server pin | `.mcp.json` | `mcp.json` | `mcp_config.json` |
+| Session hook | `hooks/hooks.json` | `hooks/cursor-hooks.json` | `hooks.json` |
+| Command | `commands/preflight.md` | none, the skill is `/preflight` | none, the `preflight` skill |
+| Skills | `skills/` | `skills/` | `skills/` |
+
+Antigravity reads `mcp_config.json` and `hooks.json` only from the repository root, so they cannot move.
 
 ## Releasing
 
-Bump `version` in both `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`, merge, and tag. Installed plugins auto-update.
+Bump `version` in all three `plugin.json` manifests, merge, and tag. Installed plugins auto-update.
 There is no publish step and no monorepo step.
 
 ## What is mirrored, and why you should not edit it here

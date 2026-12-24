@@ -1,4 +1,4 @@
-# Pathmode plugin for Claude Code and Grok Build (formerly Cursor)
+# Pathmode plugin for Claude Code, Grok Build (formerly Cursor) and Google Antigravity
 
 Turn a vague feature idea into a spec your coding agent can build against. One install gives you the [@pathmode/mcp-server](https://www.npmjs.com/package/@pathmode/mcp-server) plus a skill pack for preflighting, compiling, grilling, verifying, and handing off [intent specs](https://intentspec.org/spec).
 
@@ -80,7 +80,31 @@ does not run twice. In Grok Build the session line goes to the main chat only, b
 event takes no added context. The hook is written for the desktop app; Grok Build's terminal app uses
 a different hook format.
 
-The rest of this section describes Claude Code. The `adopt` command is the same in both.
+### Google Antigravity
+
+Antigravity loads the same skills from this repository, with its own manifest. With the `agy` command
+line tool:
+
+```bash
+agy plugin install https://github.com/pathmodeio/claude-plugin
+```
+
+For the desktop app without `agy`, clone it into the global plugin folder:
+
+```bash
+git clone https://github.com/pathmodeio/claude-plugin ~/.gemini/config/plugins/pathmode
+```
+
+There is nothing to configure and no key to enter. Ask for a preflight in a new conversation.
+Antigravity does not tell the server which folder is open, so the agent names it in each call, and
+the server writes only an `intent.md` inside a Git repository. The session line goes to the
+conversation it starts in.
+
+Workspace tools are not available in Antigravity yet. The server reads a repository's workspace
+connection from the folder it starts in, which in Antigravity is not your repository. `adopt` still
+sends the intent for review, and local preflight and saves keep working.
+
+The rest of this section describes Claude Code. The `adopt` command is the same in Grok Build.
 
 ### Connect a workspace
 
