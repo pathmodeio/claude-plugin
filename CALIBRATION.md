@@ -29,10 +29,12 @@ therefore evidence that the gate still behaves as it did when it was calibrated.
 evidence that the gate generalizes. Independently collected, previously unseen specs would be
 stronger evidence, and we do not have them.
 
-Here is the sharpest way to see the limit, from this suite's own output. Part A scores **1.000 on
-every kind against both `1.26.3` and `1.27.0`**. Those two releases differ by a real defect that
-told authors who had written a constraint in prose that they had written nothing. **The field
-corpus cannot tell them apart.** Part B fails three cases on `1.26.3` and none on `1.27.0`.
+Here is the sharpest way to see the limit, from this suite's own output when `1.27.0` came out.
+Part A scored **1.000 on every kind against both `1.26.3` and `1.27.0`**. Those two releases differ
+by a real defect that told authors who had written a constraint in prose that they had written
+nothing. **The field corpus could not tell them apart.** Part B failed three cases on `1.26.3` and
+none on `1.27.0`. Fixtures and expectations have changed since, so a run against those versions
+prints other numbers today. The field corpus still gives both the same score.
 
 That is why the document cases exist, and it is a fair summary of what a labeled field corpus is
 worth on its own.
@@ -75,10 +77,10 @@ Each case records **where its defect actually shipped**, and they are not all eq
 
 | Case | Provenance |
 |---|---|
-| prose sections are content, not absence | shipped in `<= 1.26.3`, fixed in `1.27.0` |
+| prose in a list section is quoted, not counted | shipped in `<= 1.26.3`, fixed in `1.27.0`, new rule in `1.49.0` |
 | an unread language is unconfirmed, never absent | the known limitation the four-state verdict reports honestly |
 | `## Why` is the objective, `## What` is not the outcomes | shipped in `<= 1.36.1`, fixed in `1.37.0` |
-| italic text the author wrote is content | never released; introduced and fixed between two commits |
+| italic text the author wrote is quoted | never released; introduced and fixed between two commits |
 | a subsection heading is not a verification check | never released; same |
 | a hard-wrapped bullet is one item | never released; same |
 | a generated caption is not a check | never released; same |
@@ -88,21 +90,27 @@ The four "never released" rows were caught in review before publishing, and thre
 the gate **pass** a spec that should have failed, which is the worse direction. They are here so
 they cannot come back.
 
+**The rule for prose changed in `1.49.0`.** `1.27.0` counted a paragraph in a list section as an
+item. [IntentSpec v1.3](https://intentspec.org/spec) says that only a list item is one, so the gate
+now fails on it, as it did in `1.26.3`. The difference is that the verdict quotes the text it
+skipped and says what a list item starts with. A case can list those `quotes`, and they have to
+match exactly. The states alone are the same in `1.26.3` and `1.49.0`.
+
 ## What a failing case looks like
 
 Failures print the fixture, the expected and actual state, and the text the gate says it read, so
 a disagreement is reproducible rather than merely asserted:
 
 ```
-  ✗ prose sections are content, not absence
+  ✗ bullets baseline
       constraints: expected pass, got absent
 ```
 
 The four states are `pass`, `unconfirmed` (text was read, the word lists could not confirm it),
-`absent` (nothing was read), and `not_applicable` (a human-approved waiver). The distinction
+`absent` (no item was read), and `not_applicable` (a human-approved waiver). The distinction
 between `unconfirmed` and `absent` is deliberate: an audit of real specs found that failures on
 read-but-unconfirmed text are usually **our** error, not the author's, so the gate must not claim
-nothing was written.
+nothing was written. For the same reason it quotes text that it skipped.
 
 ## Known limitations, stated plainly
 

@@ -1,7 +1,7 @@
 {
   "name": "pathmode",
   "displayName": "Pathmode",
-  "version": "0.1.60",
+  "version": "0.1.61",
   "description": "Settle the product questions before Grok Build (formerly Cursor) writes code. /preflight runs six fixed checks on your intent.md and names what is missing, with no model call and no key. Nine skills draft the intent, stress-test it, and review the code against what you agreed. Works locally for free; connect a Pathmode workspace when a teammate needs to answer or approve.",
   "author": {
     "name": "Pathmode",

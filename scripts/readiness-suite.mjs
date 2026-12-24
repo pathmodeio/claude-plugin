@@ -194,14 +194,15 @@ const BLOCKER_TO_GATE = [
 ];
 
 /**
- * Parse the MCP verdict into { gate: { state, read } }.
+ * Parse the MCP verdict into { gate: { state, read, notRead } }.
  *
  * Grading the printed verdict rather than an internal API is the point: it is what an agent and
  * a user actually receive. Two surfaces are parsed. The summary strip
  * (`✓ Title  ? Objective  · Outcomes ...`) carries the per-dimension state, where `✓` passed,
  * `?` means text was read and the word lists could not confirm it, and `·` means nothing was
  * read. The blocker block above it carries the quoted extraction, which is what makes a
- * disagreement reproducible instead of just reported.
+ * disagreement reproducible instead of just reported. It also quotes the text in a list section
+ * that is not a list item (`↳ Not read in "## Constraints", ...: "..."`), kept here as `notRead`.
  *
  * Note the MCP verdict differs from the CLI's: it has no per-line `  ✓ goal` block, so the strip
  * is the only place the six states appear.
@@ -230,6 +231,8 @@ function parseVerdict(text) {
         }
         const quote = line.match(/^\s{4,}"(.*)"$/);
         if (quote && current && out[current]) out[current].read = quote[1];
+        const skipped = line.match(/^\s{4,}↳ Not read in "## [^"]+", where a list item starts with "-" or "\*": (.*)$/);
+        if (skipped && current && out[current]) out[current].notRead = skipped[1];
     }
 
     return out;
@@ -361,6 +364,15 @@ async function runPartB(bin, manifest, fixtureDir) {
             const actual = verdict[gate]?.state ?? '(no such dimension in the verdict)';
             if (actual !== expected) {
                 failures.push({ gate, expected, actual, read: verdict[gate]?.read });
+            }
+        }
+        // `quotes` is exact: text the author wrote and the gate skipped has to be named, and text
+        // that nobody wrote must not be. An empty list means the verdict may quote nothing there.
+        for (const [gate, texts] of Object.entries(fixture.quotes ?? {})) {
+            const expected = texts.map(t => `"${t}"`).join(', ') || 'nothing';
+            const actual = verdict[gate]?.notRead ?? 'nothing';
+            if (actual !== expected) {
+                failures.push({ gate: `${gate} text named as not read`, expected, actual });
             }
         }
         results.push({ fixture, failures, verdict });

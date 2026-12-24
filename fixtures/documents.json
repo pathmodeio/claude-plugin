@@ -14,25 +14,35 @@
     }
   },
   {
-    "name": "prose sections are content, not absence",
+    "name": "prose in a list section is quoted, not counted",
     "file": "prose-sections.md",
-    "why": "The same content as paragraphs instead of bullets. The parser used to filter section lines to list items before any gate saw them, so every one of these read as absent and the blocker copy told the author to write what they had already written.",
-    "provenance": "shipped in @pathmode/mcp-server <= 1.26.3, fixed in 1.27.0",
+    "why": "The same content as paragraphs instead of bullets. IntentSpec v1.3 says that only a list item is an item, so these gates fail. The verdict has to quote what it skipped and say what a list item starts with. Without the quotes it tells the author to write what they have already written, which is the defect this case was added for.",
+    "provenance": "the unexplained failure shipped in @pathmode/mcp-server <= 1.26.3; 1.27.0 counted the paragraphs as items; since 1.49.0 they are quoted as not read",
     "expect": {
       "goal": "pass",
       "objective": "pass",
-      "outcomes": "pass",
-      "constraints": "pass",
-      "edgeCases": "pass",
-      "verification": "pass"
+      "outcomes": "absent",
+      "constraints": "absent",
+      "edgeCases": "absent",
+      "verification": "absent"
+    },
+    "quotes": {
+      "outcomes": [
+        "Click-through rate on search results rises from 4% to 6%.",
+        "Zero-result searches fall from 18% to under 8%."
+      ],
+      "constraints": ["Must not slow the search response above 200ms at p95."],
+      "edgeCases": ["Empty query: show popular products instead of an error."],
+      "verification": ["Run `npm test search` and confirm the inflection cases pass."]
     }
   },
   {
-    "name": "italic text the author wrote is content",
+    "name": "italic text the author wrote is quoted",
     "file": "italic-constraint.md",
-    "why": "A real constraint in italics. An early version of the prose fix excluded every wholly emphasized line as a caption, which erased this and reported the section absent: the same accusation in a new shape. Emphasis is not what makes a caption.",
+    "why": "A real constraint in italics. An early version of the prose fix excluded every wholly emphasized line as a caption, which erased this and reported the section absent: the same accusation in a new shape. Emphasis is not what makes a caption. It is not a list item, so since 1.49.0 the gate fails and quotes it.",
     "provenance": "never released; introduced and fixed between monorepo commits f4cd3405 and e9568127",
-    "expect": { "constraints": "pass" }
+    "expect": { "constraints": "absent" },
+    "quotes": { "constraints": ["*Must not slow down page load.*"] }
   },
   {
     "name": "a subsection heading is not a verification check",
@@ -51,9 +61,10 @@
   {
     "name": "a generated caption is not a check",
     "file": "generated-caption.md",
-    "why": "Pathmode's own serializer writes this line under Verification. Read as prose it became a check, so a spec gained a check on every round trip and a draft placeholder could pass the gate it was reporting as failed.",
+    "why": "Pathmode's own serializer writes this line under Verification. Read as prose it became a check, so a spec gained a check on every round trip and a draft placeholder could pass the gate it was reporting as failed. Nobody wrote it, so it is not quoted as skipped text either.",
     "provenance": "never released; introduced and fixed between monorepo commits f4cd3405 and e9568127",
-    "expect": { "verification": "absent" }
+    "expect": { "verification": "absent" },
+    "quotes": { "verification": [] }
   },
   {
     "name": "empty headings are still empty",

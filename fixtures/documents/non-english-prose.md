@@ -8,4 +8,4 @@ title: "Bessere Sucherfahrung"
 Nutzer finden keine Produkte über die Suche, weil die Suche keine Flexionsformen versteht.
 
 ## Constraints
-Darf die Seite nicht verlangsamen.
+- Darf die Seite nicht verlangsamen.
