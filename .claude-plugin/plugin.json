@@ -2,7 +2,7 @@
   "name": "pathmode",
   "displayName": "Pathmode",
   "version": "0.1.62",
-  "description": "Run a deterministic preflight on your intent before an agent builds: /preflight scores six calibrated gates and names the exact blockers, no model call, no key. Pathmode also interrogates the intent behind a request (compile-intent), writes it to intent.md in your repo, and checks the code that comes back against the outcomes and constraints you agreed to. Free: uses the models you already have access to in Claude Code. Connect a Pathmode workspace to sync intent and evidence across a team.",
+  "description": "Settle the product questions before Claude Code writes code. /preflight runs six fixed checks on your intent.md and names what is missing, with no model call and no key. Nine skills draft the intent, stress-test it, and review the code against what you agreed. Works locally for free; connect a Pathmode workspace when a teammate needs to answer or approve.",
   "author": {
     "name": "Pathmode",
     "email": "janne@pathmode.io",
