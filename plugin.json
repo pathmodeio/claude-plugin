@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pathmode",
+  "version": "0.1.64",
+  "description": "Settle the product questions before your coding agent writes code. The preflight skill runs six fixed checks on your intent.md and names what is missing, with no model call and no key. Nine skills draft the intent, stress-test it, and review the code against what you agreed. Works locally for free; connect a Pathmode workspace when a teammate needs to answer or approve.",
+  "author": {
+    "name": "Pathmode",
+    "email": "support@pathmode.io",
+    "url": "https://pathmode.io"
+  },
+  "homepage": "https://pathmode.io",
+  "repository": "https://github.com/pathmodeio/claude-plugin",
+  "license": "MIT",
+  "keywords": ["product", "specs", "intent", "requirements", "planning", "review"]
+}

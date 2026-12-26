@@ -1,4 +1,4 @@
-# Pathmode plugin for Claude Code, Grok Build (formerly Cursor) and Google Antigravity
+# Pathmode plugin for Claude Code, Grok Build (formerly Cursor), Google Antigravity and GitHub Copilot
 
 Settle the product questions before your coding agent writes code. The agent writes what it is about to build into an [`intent.md`](https://intentspec.org/intent-md) in your repository, in the open [IntentSpec](https://intentspec.org/spec) format, and names the product choices the request left open. A preflight reports the spec as not ready while any of them is unanswered. One install gives you the [@pathmode/mcp-server](https://www.npmjs.com/package/@pathmode/mcp-server) and nine skills that draft the intent, stress-test it, and review the code against what you agreed.
 
@@ -106,6 +106,20 @@ The session line goes to the conversation it starts in.
 Workspace tools are not available in Antigravity yet. The server reads a repository's workspace
 connection from the folder it starts in, which in Antigravity is not your repository. `adopt` still
 sends the intent for review, and local preflight and saves keep working.
+
+### GitHub Copilot
+
+Copilot CLI loads the same nine skills and the same server through the open
+[Agent Plugins](https://agent-plugins.org) format:
+
+```bash
+copilot plugin marketplace add pathmodeio/claude-plugin
+copilot plugin install pathmode@pathmode
+```
+
+There is nothing to configure and no key to enter. Type `/pathmode:preflight`, or ask for a preflight.
+Copilot does not tell the server which folder is open, so the agent names it in each call. The
+session line is not part of the Copilot package.
 
 The rest of this section describes Claude Code. The `adopt` command is the same in Grok Build.
 

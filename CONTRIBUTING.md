@@ -6,7 +6,7 @@ Everything runs from this repository. Nothing here needs the Pathmode monorepo, 
 git clone https://github.com/pathmodeio/claude-plugin
 cd claude-plugin
 npm ci
-npm test                # the session hooks, and the Grok Build and Antigravity packages
+npm test                # the session hooks, and the Grok Build, Antigravity and Copilot packages
 npm run validate        # claude plugin validate . --strict
 npm run check:skills    # skills/ against every pinned server version
 ```
@@ -14,23 +14,28 @@ npm run check:skills    # skills/ against every pinned server version
 `hooks/` and `commands/` are authored here. Change them, add a test, open a pull request. CI runs
 the three commands above on every pull request.
 
-## Three plugins, one repository
+## Four plugins, one repository
 
 Grok Build was called Cursor until November 2026. It still reads Cursor's file names, so ours keep them.
 
-| | Claude Code | Grok Build | Google Antigravity |
-|---|---|---|---|
-| Manifest | `.claude-plugin/plugin.json` | `.cursor-plugin/plugin.json` | `.antigravity-plugin/plugin.json` |
-| Server pin | `.mcp.json` | `mcp.json` | `mcp_config.json` |
-| Session hook | `hooks/hooks.json` | `hooks/cursor-hooks.json` | `hooks.json` |
-| Command | `commands/preflight.md` | none, the skill is `/preflight` | none, the `preflight` skill |
-| Skills | `skills/` | `skills/` | `skills/` |
+| | Claude Code | Grok Build | Google Antigravity | GitHub Copilot |
+|---|---|---|---|---|
+| Manifest | `.claude-plugin/plugin.json` | `.cursor-plugin/plugin.json` | `.antigravity-plugin/plugin.json` | `plugin.json` |
+| Server pin | `.mcp.json` | `mcp.json` | `mcp_config.json` | `mcp.json` |
+| Session hook | `hooks/hooks.json` | `hooks/cursor-hooks.json` | `hooks.json` | none |
+| Command | `commands/preflight.md` | none, the skill is `/preflight` | none, the `preflight` skill | none, the skill is `/pathmode:preflight` |
+| Skills | `skills/` | `skills/` | `skills/` | `skills/` |
 
 Antigravity reads `mcp_config.json` and `hooks.json` only from the repository root, so they cannot move.
 
+Copilot uses the open [Agent Plugins](https://agent-plugins.org) format, version 1.0.0. That format
+allows no extra fields in the root `plugin.json`, and `mcp.json` has to keep its `$schema` and the
+server's `type`. Grok Build reads that `mcp.json` too, and it does not expand `${PLUGIN_ROOT}` or
+`${PLUGIN_DATA}`, so do not use them there.
+
 ## Releasing
 
-Bump `version` in all three `plugin.json` manifests, merge, and tag. Installed plugins auto-update.
+Bump `version` in all four `plugin.json` manifests, merge, and tag. Installed plugins auto-update.
 There is no publish step and no monorepo step.
 
 ## What is mirrored, and why you should not edit it here
