@@ -47,7 +47,8 @@ enough to build from. It cannot say the decision is right, and an open product c
 it, because a recommendation is an assumption until a person decides. Without a workspace, Claude
 records each explicit answer you give with `answer_product_choice`: your words for that choice, the
 claims it adds written into the spec, marked answered locally (unverified). That is a faithful record
-of the conversation, not verified approval; nobody else has seen or signed it. Schema validation (the
+of the conversation, not verified approval; nobody else has seen or signed it. Your answers are also
+listed in `intent/decisions.md`, so later changes in the repository start from them. Schema validation (the
 [IntentSpec Action](https://github.com/pathmodeio/validate-intentspec-action)) checks only
 structure, and whether the outcomes happened is for verification after the build.
 
@@ -96,9 +97,11 @@ git clone https://github.com/pathmodeio/claude-plugin ~/.gemini/config/plugins/p
 ```
 
 There is nothing to configure and no key to enter. Ask for a preflight in a new conversation.
-Antigravity does not tell the server which folder is open, so the agent names it in each call, and
-the server writes only an `intent.md` inside a Git repository. The session line goes to the
-conversation it starts in.
+Antigravity does not tell the server which folder is open, so the agent names it in each call. The
+server writes only inside a Git repository: the `intent.md`, and `intent/decisions.md` once you have
+answered a product choice. Before it replaces an `intent.md`, it saves a copy under
+`~/.pathmode/backups`.
+The session line goes to the conversation it starts in.
 
 Workspace tools are not available in Antigravity yet. The server reads a repository's workspace
 connection from the folder it starts in, which in Antigravity is not your repository. `adopt` still
@@ -120,7 +123,7 @@ For workspace API access without a local intent, you can still create an API key
 
 ## What's bundled
 
-**MCP server** — `@pathmode/mcp-server@1.49.1`, pinned so the plugin skills and server tool contract update together. Local mode with no key; cloud mode with one.
+**MCP server** — `@pathmode/mcp-server@1.50.0`, pinned so the plugin skills and server tool contract update together. Local mode with no key; cloud mode with one.
 
 **Check the gate yourself** — `node scripts/readiness-suite.mjs` runs the pinned server's preflight over 192 labelled field fixtures and a set of whole `intent.md` documents, and prints where it disagrees. Read [CALIBRATION.md](CALIBRATION.md) first: the field score is a regression baseline, not an accuracy claim.
 
