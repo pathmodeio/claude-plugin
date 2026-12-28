@@ -1,0 +1,28 @@
+{
+    "hooks": {
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"],
+                        "timeout": 5
+                    }
+                ]
+            }
+        ],
+        "SubagentStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"],
+                        "timeout": 5
+                    }
+                ]
+            }
+        ]
+    }
+}

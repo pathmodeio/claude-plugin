@@ -5,8 +5,8 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs",
-                        "args": [],
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"],
                         "timeout": 5
                     }
                 ]
@@ -17,8 +17,8 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs",
-                        "args": [],
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"],
                         "timeout": 5
                     }
                 ]

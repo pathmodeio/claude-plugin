@@ -219,8 +219,8 @@ describe('resolveHookEvent', () => {
         const registered = Object.keys(JSON.parse(readFileSync(HOOKS_JSON, 'utf8')).hooks);
         expect(new Set(registered)).toEqual(HOOK_EVENTS);
         for (const event of registered) {
-            const commands = JSON.parse(readFileSync(HOOKS_JSON, 'utf8')).hooks[event].flatMap(g => g.hooks.map(h => h.command));
-            expect(commands).toEqual(['${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs']);
+            const commands = JSON.parse(readFileSync(HOOKS_JSON, 'utf8')).hooks[event].flatMap(g => g.hooks.map(h => [h.command, ...h.args]));
+            expect(commands).toEqual([['node', '${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs']]);
         }
     });
 });

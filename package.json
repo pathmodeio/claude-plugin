@@ -7,6 +7,8 @@
   "scripts": {
     "test": "vitest run",
     "validate": "claude plugin validate . --strict",
+    "build:claude": "node scripts/build-claude-folder.mjs",
+    "check:claude": "node scripts/build-claude-folder.mjs --check",
     "check:skills": "node scripts/check-skill-drift.mjs",
     "readiness:suite": "node scripts/readiness-suite.mjs"
   },

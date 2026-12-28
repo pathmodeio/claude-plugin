@@ -1,0 +1,23 @@
+{
+  "name": "pathmode",
+  "displayName": "Pathmode",
+  "version": "0.1.65",
+  "description": "Finds the product decisions a ticket or request leaves open, before Claude writes code. Claude drafts the change as intent.md and lists each open question with a recommendation, so you can clarify the requirements or ask the product owner. A preflight, with no model call, says not ready while a question is open. Free to use locally, no account or key. Connect a Pathmode workspace when a teammate needs to answer or approve.",
+  "author": {
+    "name": "Pathmode",
+    "email": "janne@pathmode.io",
+    "url": "https://pathmode.io"
+  },
+  "homepage": "https://preflight.pathmode.io",
+  "license": "MIT",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Pathmode API key",
+      "description": "Optional. Leave empty to work locally. When your intent.md is ready for team review, ask your agent to run npx @pathmode/mcp-server@latest adopt from its repository and approve in the browser. For workspace API access without a local intent, you can supply an existing pm_live_ key.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  }
+}

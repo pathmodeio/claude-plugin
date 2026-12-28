@@ -34,6 +34,11 @@ jobs:
         run: |
           npm install -g @anthropic-ai/claude-code
           claude plugin validate . --strict
+          claude plugin validate ./claude --strict --profile directory
+
+      # claude/ is what Anthropic's directory lists. It is built from the files above it.
+      - name: Check the claude folder is up to date
+        run: npm run check:claude
 
       # skills/ is a mirror of packages/mcp-server/skills/ in the Pathmode monorepo. This compares
       # it against the skills shipped inside the @pathmode/mcp-server version pinned in .mcp.json,
