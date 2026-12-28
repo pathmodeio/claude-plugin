@@ -9,10 +9,11 @@ npm ci
 npm test                # the session hooks, and the Grok Build, Antigravity and Copilot packages
 npm run validate        # claude plugin validate . --strict
 npm run check:skills    # skills/ against every pinned server version
+npm run check:claude    # claude/ against its sources
 ```
 
 `hooks/` and `commands/` are authored here. Change them, add a test, open a pull request. CI runs
-the three commands above on every pull request.
+the commands above on every pull request.
 
 ## Four plugins, one repository
 
@@ -33,9 +34,22 @@ allows no extra fields in the root `plugin.json`, and `mcp.json` has to keep its
 server's `type`. Grok Build reads that `mcp.json` too, and it does not expand `${PLUGIN_ROOT}` or
 `${PLUGIN_DATA}`, so do not use them there.
 
+## The `claude/` folder
+
+Claude Code installs the plugin from `claude/`, and Anthropic's directory reads the same folder. It
+holds copies of only what Claude Code loads, so an install does not include the tests, the scripts or
+the other hosts' files. Edit the sources at the repository root, never the copies, then run:
+
+```
+npm run build:claude    # copies the sources into claude/
+npm run check:claude    # what CI runs: fails when a copy differs
+```
+
+`claude/README.md` is the one file written there by hand. It is the listing text in the directory.
+
 ## Releasing
 
-Bump `version` in all four `plugin.json` manifests, merge, and tag. Installed plugins auto-update.
+Bump `version` in all four `plugin.json` manifests at the root, run `npm run build:claude`, merge, and tag. Installed plugins auto-update.
 There is no publish step and no monorepo step.
 
 ## What is mirrored, and why you should not edit it here
