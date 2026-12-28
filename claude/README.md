@@ -53,8 +53,8 @@ listed in `intent/decisions.md`, so later changes in the repository start from t
 ## Where it works
 
 - **Claude Code:** everything below.
-- **Cowork:** when the session runs on your computer.
-- **A regular Claude chat:** only the skills load, and the local server does not start. Use the [Pathmode connector](https://pathmode.io/integrations) there.
+- **claude.ai, including Cowork tasks that run in the cloud:** the skills and `/preflight` load, but the local server does not start. Where Claude can run code, `/preflight` downloads the same check from npm and runs it as a command. Saving a spec and recording your answers need the server, so use Claude Code for those. To save a proposal for your team from a chat, use the [Pathmode connector](https://pathmode.io/integrations).
+- **Cowork sessions that run on your own computer:** not tested yet.
 
 ## What it adds
 
@@ -93,7 +93,8 @@ You need this only when a teammate should answer or approve. Leave the API key e
 ## Privacy and support
 
 Without a workspace, the server makes no network request and sends no usage data. Your specs stay in
-your repository. The first start downloads the server package from npm.
+your repository. The first start downloads the server package from npm. Where the server does not start,
+`/preflight` downloads `@pathmode/cli` from npm instead, and that check makes no network request either.
 
 With a workspace connected, the server reads and writes that workspace through the Pathmode API and
 reports which tools ran and whether they succeeded, never your prompts, files or specs as usage data.

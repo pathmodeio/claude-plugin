@@ -52,6 +52,9 @@ npm run check:claude    # what CI runs: fails when a copy differs
 Bump `version` in all four `plugin.json` manifests at the root, run `npm run build:claude`, merge, and tag. Installed plugins auto-update.
 There is no publish step and no monorepo step.
 
+`commands/preflight.md` names one exact `@pathmode/cli` version, for apps that do not start the server.
+When you pin a new server version, check that this one still gives the same verdicts.
+
 ## What is mirrored, and why you should not edit it here
 
 `skills/` and `readiness-corpus.json` are copies. They are owned by the Pathmode monorepo, where `skills/` is the source the MCP server

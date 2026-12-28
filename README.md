@@ -59,9 +59,12 @@ structure, and whether the outcomes happened is for verification after the build
 /plugin install pathmode@pathmode
 ```
 
-In the Claude desktop app, Cowork loads the plugin when the session runs on your computer. In a regular
-Claude chat only the skills load and the local server does not start, so use the
-[Pathmode connector](https://pathmode.io/integrations) there.
+On claude.ai, including Cowork tasks that run in the cloud, the skills and `/preflight` load but the local
+server does not start. `/preflight` still works where Claude can run code: it downloads the same check from
+npm and runs it as a command. Saving a spec and recording your answers need the server, so use Claude Code
+for those. To save a proposal for your team from a chat, use the
+[Pathmode connector](https://pathmode.io/integrations). We have not tested Cowork sessions that run on your
+own computer.
 
 The same repository also works in Grok Build (formerly Cursor), Google Antigravity and GitHub Copilot.
 
@@ -147,7 +150,7 @@ For workspace API access without a local intent, you can still create an API key
 
 **Check the gate yourself** — `node scripts/readiness-suite.mjs` runs the pinned server's preflight over 192 labelled field fixtures and a set of whole `intent.md` documents, and prints where it disagrees. Read [CALIBRATION.md](CALIBRATION.md) first: the field score is a regression baseline, not an accuracy claim.
 
-**Command** — `/preflight` runs the deterministic six-gate readiness check and always ends in a verdict: on your `intent.md` if one exists, on a spec described in the conversation, or on a provisional draft it builds from context with assumptions marked.
+**Command** — `/preflight` runs the deterministic six-gate readiness check and ends in a verdict: on your `intent.md` if one exists, on a spec described in the conversation, or on a provisional draft it builds from context with assumptions marked.
 
 **Skills** — auto-trigger from what you ask Claude, in rough lifecycle order:
 

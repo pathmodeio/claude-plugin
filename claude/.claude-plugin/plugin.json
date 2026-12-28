@@ -1,7 +1,7 @@
 {
   "name": "pathmode",
   "displayName": "Pathmode",
-  "version": "0.1.66",
+  "version": "0.1.67",
   "description": "Finds the product decisions a ticket or request leaves open, before Claude writes code. Claude drafts the change as intent.md and lists each open question with a recommendation, so you can clarify the requirements or ask the product owner. A preflight, with no model call, says not ready while a question is open. Free to use locally, no account or key. Connect a Pathmode workspace when a teammate needs to answer or approve.",
   "author": {
     "name": "Pathmode",
