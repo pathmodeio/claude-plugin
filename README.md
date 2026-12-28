@@ -1,6 +1,6 @@
-# Pathmode plugin for Claude Code, Grok Build (formerly Cursor), Google Antigravity and GitHub Copilot
+# Pathmode: settle the product questions before your coding agent writes code
 
-Settle the product questions before your coding agent writes code. The agent writes what it is about to build into an [`intent.md`](https://intentspec.org/intent-md) in your repository, in the open [IntentSpec](https://intentspec.org/spec) format, and names the product choices the request left open. A preflight reports the spec as not ready while any of them is unanswered. One install gives you the [@pathmode/mcp-server](https://www.npmjs.com/package/@pathmode/mcp-server) and nine skills that draft the intent, stress-test it, and review the code against what you agreed.
+A ticket rarely settles every product decision, and a coding agent can fill the gaps with guesses. With this plugin, the agent writes what it is about to build into an [`intent.md`](https://intentspec.org/intent-md) in your repository, in the open [IntentSpec](https://intentspec.org/spec) format, and names the product choices the request left open. A preflight reports the spec as not ready while any of them is unanswered. One install gives you the [@pathmode/mcp-server](https://www.npmjs.com/package/@pathmode/mcp-server) and nine skills that draft the intent, stress-test it, and review the code against what you agreed.
 
 This repository carries its own spec in the same format the plugin produces: [read its intent.md](intent.md). Product decisions about the plugin are made here, in pull requests, and this is where its history will show whether the workflow holds.
 
@@ -58,6 +58,12 @@ structure, and whether the outcomes happened is for verification after the build
 /plugin marketplace add pathmodeio/claude-plugin
 /plugin install pathmode@pathmode
 ```
+
+In the Claude desktop app, Cowork loads the plugin when the session runs on your computer. In a regular
+Claude chat only the skills load and the local server does not start, so use the
+[Pathmode connector](https://pathmode.io/integrations) there.
+
+The same repository also works in Grok Build (formerly Cursor), Google Antigravity and GitHub Copilot.
 
 No API key needed. Keyless installs run in **local mode**: specs live in [`intent.md`](https://intentspec.org/intent-md) in your project, nothing leaves your machine, and 10 local MCP tools are available (including `check_intent_readiness`, the deterministic preflight, `confirm_intent_dimension` to resolve a gate that read your text but could not confirm it, and `answer_product_choice` to record a person's explicit answer to an open product choice).
 
